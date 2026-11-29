@@ -102,7 +102,10 @@ export default function IntroLoader({ onReveal, onDone }: Props) {
   const [{ W, H }] = useState(() => ({ W: window.innerWidth, H: window.innerHeight }))
 
   useLayoutEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // `?nointro` in the URL skips straight to the page (handy while building it)
+    const reduce =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      new URLSearchParams(window.location.search).has('nointro')
 
     // Base scale: compact logo — ~34% of the width on desktop, a bit more on phones.
     const logoW = LOGO_BOX.x1 - LOGO_BOX.x0

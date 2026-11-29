@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-crimson: #ff3322;
+  --color-crimson: #c91010;
+  --color-blush: #f8f1ef; /* main page background */
   --color-paper: #f4f1ea;
   --color-ink: #111111;
   --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
