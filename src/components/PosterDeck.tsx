@@ -20,22 +20,19 @@ type Props = {
 export const NEIGHBOUR = 1.9
 /** White gap between the open card and the rest of the deck, as a share of the open card's width. */
 export const GAP_RATIO = 0.03
-/** How far the open card rises, as a share of the card height. */
-const LIFT = 0.035
 
 const EASE = { duration: 0.95, ease: 'expo.out' }
 
 /** Live, tweened layout values for one card. The ticker turns these into transforms. */
-type CardState = { w: number; gap: number; lift: number; deal: number }
+type CardState = { w: number; gap: number; deal: number }
 
 /**
  * Horizontal card stack, pinned on the left.
  * Closed: every poster shows a thin slice. Hover one and it opens to full width *inside* the deck —
- * a small gap opens after it, the rest of the deck slides right to make room, and the card rises a
- * touch.
+ * a small gap opens after it and the rest of the deck slides right to make room.
  *
  * No layout is animated. Every card is a full-size poster stacked at the deck's left edge; GSAP
- * tweens plain numbers (width, gap, lift) and one ticker turns them into `translate3d` +
+ * tweens plain numbers (width, gap) and one ticker turns them into `translate3d` +
  * `clip-path`. That keeps everything on the GPU at sub-pixel precision — no re-layout, no pixel
  * snapping, no shimmer. `clip-path` also clips hit-testing, so hover follows the visible slice.
  */
@@ -50,7 +47,7 @@ export default function PosterDeck({
 }: Props) {
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
   const lastPointer = useRef<string>('mouse')
-  const state = useRef<CardState[]>(cards.map(() => ({ w: stripWidth, gap: 0, lift: 0, deal: 1 })))
+  const state = useRef<CardState[]>(cards.map(() => ({ w: stripWidth, gap: 0, deal: 1 })))
   const dims = useRef({ fullWidth, height })
   dims.current = { fullWidth, height }
   /** Set by tweens; the ticker only touches the DOM on frames where something actually moved. */
@@ -73,13 +70,13 @@ export default function PosterDeck({
     const render = () => {
       if (!dirty.current) return // idle: zero DOM writes, zero style recalcs
       dirty.current = false
-      const { fullWidth: fw, height: h } = dims.current
+      const { fullWidth: fw } = dims.current
       let x = 0
       state.current.forEach((s, i) => {
         const el = cardRefs.current[i]
         if (!el) return
         const dx = -s.deal * fw * 0.35 // deal-in offset
-        el.style.transform = `translate3d(${x + dx}px, ${-s.lift * h}px, 0)`
+        el.style.transform = `translate3d(${x + dx}px, 0px, 0)`
         el.style.clipPath = `inset(0px ${Math.max(0, fw - s.w)}px 0px 0px)`
         x += s.w + s.gap
       })
@@ -95,7 +92,6 @@ export default function PosterDeck({
       gsap.to(s, {
         w: widthFor(i, active),
         gap: gapFor(i, active),
-        lift: i === active ? LIFT : 0,
         ...EASE,
         overwrite: 'auto',
         onUpdate: markDirty,

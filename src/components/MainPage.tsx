@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import PosterDeck, { GAP_RATIO, NEIGHBOUR } from './PosterDeck'
+import MagneticLogo from './MagneticLogo'
 import { POSTERS, POSTER_RATIO } from '../lib/posters'
 
 const LOGO_URL = encodeURI('/logo/Rebunk _ Logo (1).svg')
-/** Resting page colours: [base, glow]. */
-const BLUSH: [string, string] = ['#f8f1ef', '#fbf7f5']
 
 /** The deck repeats the archive so the stack has some body (like the reference). */
 const CARDS = [...POSTERS, ...POSTERS]
@@ -53,60 +52,22 @@ export default function MainPage({ revealed }: Props) {
 
   const poster = active === null ? null : CARDS[active]
 
-  // Ambient: fade the page into the open poster's deep colours (text flips to light on them).
-  // Only colours tween here — no blur, no image layers — so it costs almost nothing per frame.
-  useLayoutEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const [base, hi] = poster ? poster.ambient : BLUSH
-    const dark = poster !== null
-    gsap.to(root, {
-      '--amb': base,
-      '--amb-hi': hi,
-      color: dark ? '#f4efe9' : '#000000',
-      duration: 1.1,
-      ease: 'power2.inOut',
-      overwrite: 'auto',
-    })
-    gsap.to(root.querySelector('[data-logo]'), {
-      filter: `brightness(0) invert(${dark ? 0.94 : 0})`,
-      duration: 1.1,
-      ease: 'power2.inOut',
-      overwrite: 'auto',
-    })
-  }, [poster])
-
   return (
     <div
       ref={rootRef}
-      className="relative flex h-full w-full flex-col px-5 pt-8 pb-10 sm:px-10 lg:px-16"
-      style={{
-        // ambient colours are two CSS variables GSAP tweens; one cheap gradient paints them
-        ['--amb' as string]: BLUSH[0],
-        ['--amb-hi' as string]: BLUSH[1],
-        color: '#000000',
-        background: 'radial-gradient(120% 95% at 28% 62%, var(--amb-hi) 0%, var(--amb) 72%)',
-      }}
+      className="relative flex h-full w-full flex-col bg-blush px-5 pt-8 pb-10 text-black sm:px-10 lg:px-16"
     >
-
       {/* logo, top centre */}
       <header data-enter className="flex shrink-0 justify-center">
-        <img
-          src={LOGO_URL}
-          alt="Rebunk"
-          draggable={false}
-          // the SVG is white with left padding baked in; brightness(0) makes it black
-          className="h-12 w-auto sm:h-16"
-          style={{ filter: 'brightness(0) invert(0)' }}
-          data-logo
-        />
+        {/* the SVG is white; brightness(0) makes it black. Leans + trembles toward a nearby cursor. */}
+        <MagneticLogo src={LOGO_URL} className="h-12 w-auto brightness-0 sm:h-16" />
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col items-stretch justify-center gap-8 lg:flex-row lg:items-center lg:gap-16">
         {/* deck column — pinned left; opening a card grows the deck to the right */}
         <div ref={deckColRef} className="flex min-w-0 justify-start lg:flex-[2.6]">
           <div className="flex flex-col items-start">
-            <p data-enter className="m-0 mb-6 text-base font-semibold tracking-[-0.02em] lowercase">
+            <p data-enter className="m-0 mb-3 text-base font-semibold tracking-[-0.02em] lowercase">
               rebel punk poster archive
             </p>
             <PosterDeck
@@ -164,10 +125,9 @@ function PosterInfo({ index, title, body }: { index: number | null; title: strin
           </span>
         </span>
       </h1>
-      <p data-fade className="m-0 mt-6 text-base leading-[1.35] font-medium tracking-[-0.02em] opacity-80">
+      <p data-fade className="m-0 mt-6 text-base leading-[1.35] font-medium tracking-[-0.02em] text-black/80">
         {body}
       </p>
     </div>
   )
 }
-
