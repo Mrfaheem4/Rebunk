@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 /** How close (px from the logo's centre) the cursor has to be to pull the logo. */
-const RADIUS = 300
+const RADIUS = 170
 /** Furthest the logo can lean toward the cursor (px), reached when the cursor is right on it. */
 const MAX_PULL = 16
 /** Spring that moves the logo: higher stiffness = snappier, lower damping = more overshoot. */
 const STIFFNESS = 110
 const DAMPING = 13
 /** The tremble only kicks in when the cursor is this close (px). */
-const SHAKE_RADIUS = 260
+const SHAKE_RADIUS = 140
 /** Tremble at full strain: px of jitter and degrees of twist. */
 const SHAKE_PX = 0.6
 const SHAKE_DEG = 0.5
