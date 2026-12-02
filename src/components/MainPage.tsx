@@ -69,7 +69,7 @@ export default function MainPage({ revealed }: Props) {
 
       <div
         ref={rowRef}
-        className="flex min-h-0 flex-1 flex-col items-stretch justify-center gap-8 lg:flex-row lg:items-center lg:gap-8"
+        className="flex min-h-0 flex-1 flex-col items-stretch justify-center gap-8 lg:flex-row lg:items-center lg:gap-14"
       >
         {/* deck column — hugs the deck exactly (no slack), pinned left; cards open to the right */}
         <div className="flex min-w-0 shrink-0 justify-start">
