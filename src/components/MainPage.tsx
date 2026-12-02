@@ -6,8 +6,8 @@ import { POSTERS, POSTER_RATIO } from '../lib/posters'
 
 const LOGO_URL = encodeURI('/logo/Rebunk _ Logo (1).svg')
 
-/** The deck repeats the archive so the stack has some body (like the reference). */
-const CARDS = [...POSTERS, ...POSTERS]
+/** One card per poster — with six there's enough body that the stack doesn't need repeats. */
+const CARDS = POSTERS
 /** Closed card width as a share of the open card's width. */
 const STRIP = 0.18
 /** Widest the deck ever gets: one open card + the gap + its "breathing" neighbour + the rest closed. */

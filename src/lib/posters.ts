@@ -15,7 +15,7 @@ export const POSTERS: Poster[] = [
     title: 'Democracy on Demoversion',
     src: '/posters/poster-1.png',
     blurb:
-      'A comic-book explosion of red and yellow, hand-scrawled lettering wobbling at its centre. Freedom, sold as a free trial.',
+      'A comic-book explosion of red and yellow, blue-edged and hand-scrawled at its centre. Freedom, sold as a free trial.',
   },
   {
     id: 'boom',
@@ -29,13 +29,25 @@ export const POSTERS: Poster[] = [
     title: 'Freedom of S*****',
     src: '/posters/poster-3.png',
     blurb:
-      'Compressed black grotesque on blood red, the last word censored down to asterisks. What gets said, and what gets starred out.',
+      'Compressed black grotesque on acid yellow-green, the last word censored down to asterisks. What gets said, and what gets starred out.',
   },
   {
-    id: 'no-fear',
-    title: 'No Fear in Asking Why',
+    id: 'refuse',
+    title: 'Refuse Resist Revolt Rebel',
     src: '/posters/poster-4.png',
+    blurb: 'Four colour bands, four verbs, one heavy serif. A countdown from saying no to doing something about it.',
+  },
+  {
+    id: 'break-the-loop',
+    title: 'Break the Loop',
+    src: '/posters/poster-5.png',
     blurb:
-      'Refuse. Resist. Revolt. Rebel. Four colour bands, four verbs, one heavy serif shouting the question nobody wants asked.',
+      'Electric blue on black, outlined in neon yellow. Break the loop today or the pattern repeats tomorrow.',
+  },
+  {
+    id: 'stay-wild',
+    title: 'Stay Wild',
+    src: '/posters/poster-6.png',
+    blurb: 'Two words in towering black, a single line cutting through the middle: too loud to be ignored.',
   },
 ]
