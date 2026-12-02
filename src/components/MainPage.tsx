@@ -12,6 +12,8 @@ const CARDS = POSTERS
 const STRIP = 0.18
 /** Widest the deck ever gets: one open card + the gap + its "breathing" neighbour + the rest closed. */
 const DECK_SPAN = 1 + GAP_RATIO + STRIP * (NEIGHBOUR + (CARDS.length - 2))
+/** Most of the row the deck may take on desktop; the text gets the rest. */
+const DECK_SHARE = 0.66
 
 type Props = {
   /** The intro's star has opened onto the page. */
@@ -20,14 +22,16 @@ type Props = {
 
 export default function MainPage({ revealed }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const deckColRef = useRef<HTMLDivElement>(null)
+  const rowRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState<number | null>(null)
   const [size, setSize] = useState({ height: 400, full: 400 * POSTER_RATIO })
 
   // Fit the deck: as tall as the viewport allows, but never wider than its column when fully open.
   useLayoutEffect(() => {
     const fit = () => {
-      const col = deckColRef.current?.clientWidth ?? window.innerWidth * 0.6
+      // the deck may use up to DECK_SHARE of the row on desktop, the full row on narrow screens
+      const row = rowRef.current?.clientWidth ?? window.innerWidth
+      const col = window.innerWidth >= 1024 ? row * DECK_SHARE : row
       const byHeight = window.innerHeight * 0.66 * POSTER_RATIO
       const full = Math.max(120, Math.min(col / DECK_SPAN, byHeight))
       setSize({ height: full / POSTER_RATIO, full })
@@ -63,9 +67,12 @@ export default function MainPage({ revealed }: Props) {
         <MagneticLogo src={LOGO_URL} className="h-12 w-auto brightness-0 sm:h-16" />
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col items-stretch justify-center gap-8 lg:flex-row lg:items-center lg:gap-16">
-        {/* deck column — pinned left; opening a card grows the deck to the right */}
-        <div ref={deckColRef} className="flex min-w-0 justify-start lg:flex-[2.6]">
+      <div
+        ref={rowRef}
+        className="flex min-h-0 flex-1 flex-col items-stretch justify-center gap-8 lg:flex-row lg:items-center lg:gap-8"
+      >
+        {/* deck column — hugs the deck exactly (no slack), pinned left; cards open to the right */}
+        <div className="flex min-w-0 shrink-0 justify-start">
           <div className="flex flex-col items-start">
             <p data-enter className="m-0 mb-3 text-base font-semibold tracking-[-0.02em] lowercase">
               rebel punk poster archive
